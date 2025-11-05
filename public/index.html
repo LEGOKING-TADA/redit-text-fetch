@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Reddit Title Fetcher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <div class="header-top">
+                <div class="header-content">
+                    <img src="logo.png" alt="Logo" class="logo" id="logo-img">
+                    <div>
+                        <h1>Reddit Title Fetcher</h1>
+                        <p class="subtitle">Fetch and rephrase Reddit post titles with AI</p>
+                    </div>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" title="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+        
+        <section class="config-section">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="subreddit-input">Subreddit Name</label>
+                    <input type="text" id="subreddit-input" placeholder="e.g., Ομαδικές">
+                </div>
+                
+                <div class="input-group">
+                    <label for="num-posts">Number of Posts</label>
+                    <input type="number" id="num-posts" min="1" value="10">
+                </div>
+                
+                <div class="input-group">
+                    <label for="time-range">Time Range</label>
+                    <select id="time-range">
+                        <option value="day">Day</option>
+                        <option value="week">Week</option>
+                        <option value="month" selected>Month</option>
+                        <option value="year">Year</option>
+                        <option value="all">All</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="subreddit-list-section">
+                <div class="section-header">
+                    <h3>Subreddits</h3>
+                    <button id="add-btn" class="btn btn-add">+ Add</button>
+                </div>
+                <div id="subreddit-list"></div>
+            </div>
+        </section>
+
+        <section class="action-section">
+            <div class="action-buttons">
+                <button id="fetch-btn" class="btn btn-primary">Fetch Titles</button>
+                <button id="rephrase-btn" class="btn btn-rephrase" disabled>Rephrase with Grok AI</button>
+            </div>
+            
+            <div class="rephrase-style-section">
+                <label for="rephrase-style">Rephrase Style <span class="optional">(Optional)</span></label>
+                <textarea id="rephrase-style" placeholder="e.g., Make it more formal, Use simpler words, Make it shorter..." rows="2"></textarea>
+            </div>
+            
+            <div class="save-buttons">
+                <button id="save-btn" class="btn btn-save" disabled>Save All</button>
+                <button id="save-rephrased-btn" class="btn btn-save-rephrased" disabled>Save Rephrased Only</button>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="results-header">
+                <h3>Results</h3>
+                <div class="results-controls" style="display: none;" id="results-controls">
+                    <button id="collapse-all-btn" class="btn-control">Collapse All</button>
+                    <button id="expand-all-btn" class="btn-control">Expand All</button>
+                </div>
+            </div>
+            <div id="results-container" class="results-container"></div>
+        </section>
+    </div>
+    
+    <button id="back-to-top-btn" class="back-to-top" style="display: none;" title="Back to top">
+        ↑
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
